@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Detail</title>
+<link id="customFontLink" rel="stylesheet" href="">
+<style>
+:root{
+ /* Default: Sky Mist (Video-inspired Frosted Sky Blue) */
+ --bg:#dbe9f4;--bg2:#eef5fb;--card:rgba(255,255,255,.58);--card-solid:rgba(255,255,255,.88);
+ --ac:#2b7de9;--ac2:rgba(43,125,233,.14);--ac3:#60a5fa;
+ --tx:#10253a;--mu:#4b6782;--bd:rgba(255,255,255,.82);--bd2:rgba(43,125,233,.20);
+ --gl:rgba(235,244,252,.76);
+ --sh:0 12px 32px rgba(24,68,118,.10), inset 0 1.5px 1.5px rgba(255,255,255,.92);--btn-tx:#ffffff;
+ --sky-grad:linear-gradient(155deg,#cfe3f2 0%,#e5eff7 45%,#c2d9ec 100%);
+ --font-body:system-ui,-apple-system,"SF Pro Text","Noto Sans Myanmar","Myanmar Text",sans-serif;
+ --font-deco:"Playfair Display",system-ui,-apple-system,"Noto Sans Myanmar",sans-serif;
+ --font-active:var(--font-body);
+ --ios-ease:cubic-bezier(.25,.8,.25,1);
+ --jelly-ease:cubic-bezier(.34,1.4,.64,1);
+ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media(prefers-color-scheme:dark){
+ :root:not([data-theme="light"]){
+ --bg:#0d1926;--bg2:#132436;--card:rgba(22,40,60,.64);--card-solid:rgba(22,40,60,.92);
+ --ac:#60a5fa;--ac2:rgba(96,165,250,.18);--ac3:#93c5fd;
+ --tx:#f0f7ff;--mu:#9db8d4;--bd:rgba(165,205,245,.20);--bd2:rgba(96,165,250,.24);
+ --gl:rgba(15,29,44,.78);
+ --sh:0 14px 36px rgba(0,0,0,.45), inset 0 1px 1px rgba(190,225,255,.15);--btn-tx:#081524;color-scheme:dark;
+ --sky-grad:linear-gradient(155deg,#0b1622 0%,#13263a 50%,#0a131e 100%);
+ }
+}
+:root[data-theme="dark"]{
+ --bg:#0d1926;--bg2:#132436;--card:rgba(22,40,60,.64);--card-solid:rgba(22,40,60,.92);
+ --ac:#60a5fa;--ac2:rgba(96,165,250,.18);--ac3:#93c5fd;
+ --tx:#f0f7ff;--mu:#9db8d4;--bd:rgba(165,205,245,.20);--bd2:rgba(96,165,250,.24);
+ --gl:rgba(15,29,44,.78);
+ --sh:0 14px 36px rgba(0,0,0,.45), inset 0 1px 1px rgba(190,225,255,.15);--btn-tx:#081524;color-scheme:dark;
+ --sky-grad:linear-gradient(155deg,#0b1622 0%,#13263a 50%,#0a131e 100%);
+}
+
+/* Sakura Pink Light Mode */
+:root[data-palette="pink"]{
+ --bg:#fceef4;--bg2:#fff7fa;--card:rgba(255,255,255,.64);--card-solid:rgba(255,255,255,.92);
+ --ac:#e75a97;--ac2:rgba(231,90,151,.15);--ac3:#f48fb1;
+ --tx:#331824;--mu:#7d5265;--bd:rgba(255,255,255,.86);--bd2:rgba(231,90,151,.22);
+ --gl:rgba(253,242,247,.78);
+ --sh:0 12px 32px rgba(215,75,135,.12), inset 0 1.5px 1.5px rgba(255,255,255,.95);--btn-tx:#ffffff;
+ --sky-grad:linear-gradient(155deg,#fadce8 0%,#fff5f9 48%,#f6cfe0 100%);
+}
+/* Sakura Pink Dark Mode */
+@media(prefers-color-scheme:dark){
+ :root[data-palette="pink"]:not([data-theme="light"]){
+ --bg:#1a0d14;--bg2:#26131d;--card:rgba(46,23,35,.66);--card-solid:rgba(46,23,35,.92);
+ --ac:#ff80b5;--ac2:rgba(255,128,181,.18);--ac3:#ffb3d1;
+ --tx:#fff0f6;--mu:#d4a5b9;--bd:rgba(255,185,215,.22);--bd2:rgba(255,128,181,.25);
+ --gl:rgba(28,14,21,.80);
+ --sh:0 14px 36px rgba(0,0,0,.48), inset 0 1px 1px rgba(255,200,225,.16);--btn-tx:#240915;color-scheme:dark;
+ --sky-grad:linear-gradient(155deg,#170b11 0%,#29141f 50%,#14090f 100%);
+ }
+}
+:root[data-palette="pink"][data-theme="dark"]{
+ --bg:#1a0d14;--bg2:#26131d;--card:rgba(46,23,35,.66);--card-solid:rgba(46,23,35,.92);
+ --ac:#ff80b5;--ac2:rgba(255,128,181,.18);--ac3:#ffb3d1;
+ --tx:#fff0f6;--mu:#d4a5b9;--bd:rgba(255,185,215,.22);--bd2:rgba(255,128,181,.25);
+ --gl:rgba(28,14,21,.80);
+ --sh:0 14px 36px rgba(0,0,0,.48), inset 0 1px 1px rgba(255,200,225,.16);--btn-tx:#240915;color-scheme:dark;
+ --sky-grad:linear-gradient(155deg,#170b11 0%,#29141f 50%,#14090f 100%);
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);background-image:var(--sky-grad);background-attachment:fixed;color:var(--tx);font-family:var(--font-active);line-height:1.65;-webkit-font-smoothing:antialiased}
+header{
+ position:sticky;top:env(safe-area-inset-top,0px);z-index:10;
+ background:var(--gl);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+ border-bottom:1px solid var(--bd);box-shadow:0 4px 20px rgba(0,0,0,.05);
+ padding:10px 14px;display:flex;gap:8px;align-items:center
+}
+.logo{font-weight:800;color:var(--tx);font-size:19px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;font-family:var(--font-deco)}
+.sp{flex:1}
+button,input,textarea,select{font:inherit;color:var(--tx);transition:transform .25s var(--jelly-ease),box-shadow .2s ease,border-color .2s ease}
+input,textarea,select{
+ background:var(--card-solid);border:1px solid var(--bd2);border-radius:14px;padding:9px 12px;width:100%
+}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 3px var(--ac2)}
+.btn{
+ background:linear-gradient(135deg,var(--ac),var(--ac3));
+ color:var(--btn-tx);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:8px 16px;cursor:pointer;font-weight:600;
+ box-shadow:0 6px 16px var(--ac2), inset 0 1px 1px rgba(255,255,255,.55);
+ font-size:13px;text-decoration:none;display:inline-flex;align-items:center;gap:6px
+}
+.btn.o{background:var(--card);backdrop-filter:blur(10px);color:var(--tx);border:1px solid var(--bd);box-shadow:0 3px 10px rgba(0,0,0,.04), inset 0 1px 1px rgba(255,255,255,.65)}
+.btn.s{background:var(--card);color:var(--tx);border:1px solid var(--bd)}
+.ib{background:var(--card);backdrop-filter:blur(10px);border:1px solid var(--bd);border-radius:50%;width:35px;height:35px;cursor:pointer;display:grid;place-items:center;box-shadow:0 3px 10px rgba(0,0,0,.05), inset 0 1px 1px rgba(255,255,255,.7);font-size:14px}
+.btn:active,.ib:active{transform:scale(.94)}
+main{max-width:780px;margin:0 auto;padding:16px}
+.card{
+ background:var(--card);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+ border:1px solid var(--bd);border-radius:22px;padding:16px;box-shadow:var(--sh);margin-bottom:14px
+}
+
+.ph{position:relative;width:100%;min-height:140px;border-radius:16px;overflow:hidden;background:var(--ac2);border:1px solid var(--bd);display:grid;place-items:center;font-size:48px;margin-bottom:12px}
+.ph.has-img{min-height:0;display:block;background:var(--bg2)}
+.ph img{width:100%;height:auto;max-height:560px;object-fit:contain;border-radius:15px;display:block;margin:0 auto}
+
+.cmp{position:relative;width:100%;max-width:460px;min-height:160px;margin:0 auto 12px;border-radius:16px;overflow:hidden;touch-action:none;cursor:ew-resize;user-select:none;background:var(--ac2);border:1px solid var(--bd);display:grid;place-items:center}
+.cmp.has-img{display:block;min-height:0;background:var(--bg2)}
+.cmp-spacer{width:100%;height:auto;max-height:620px;display:block;opacity:0;pointer-events:none;border-radius:15px}
+.ly{position:absolute;inset:0;display:grid;place-items:center;font-size:52px;background:var(--ac2)}
+.cmp.has-img .ly{background:transparent}
+.ly.b{background:rgba(128,128,128,.16)}
+.cmp.has-img .ly.b{background:transparent}
+.ly img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.tg{position:absolute;top:8px;background:var(--card-solid);color:var(--tx);font-weight:700;font-size:11px;padding:2px 8px;border-radius:999px;z-index:2;border:1px solid var(--bd);box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.tg.l{left:8px}.tg.r{right:8px}
+.hd{position:absolute;top:0;bottom:0;width:2px;background:#fff;transform:translateX(-50%);z-index:3;box-shadow:0 0 6px rgba(0,0,0,.35)}
+.hd i{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:var(--ac);color:var(--btn-tx);display:grid;place-items:center;font-style:normal;border:2px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.22)}
+
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.thumb-item{position:relative;display:inline-block}
+.thumbs img{width:64px;height:64px;object-fit:cover;border-radius:12px;border:2px solid transparent;cursor:pointer;display:block;box-shadow:0 3px 8px rgba(0,0,0,.1)}
+.thumbs img.on{border-color:var(--ac)}
+.thumb-del{position:absolute;top:-5px;right:-5px;width:20px;height:20px;border-radius:50%;border:0;background:#e53935;color:#fff;font-size:11px;cursor:pointer;display:grid;place-items:center}
+
+.mu{color:var(--mu);font-size:13.5px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.stack{display:grid;gap:9px}
+.custom-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.link-row{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:12px;background:var(--card-solid);border:1px solid var(--bd2)}
+.modal{position:fixed;inset:0;background:rgba(10,20,32,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:none;place-items:center;z-index:20;padding:16px}
+.modal.show{display:grid}
+.box{background:var(--card-solid);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid var(--bd);border-radius:24px;padding:18px;width:100%;max-width:380px;display:grid;gap:8px;box-shadow:0 24px 54px rgba(0,0,0,.25)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ac);color:var(--btn-tx);border:1px solid rgba(255,255,255,.45);padding:10px 20px;border-radius:999px;font-weight:600;display:none;z-index:30;box-shadow:0 10px 26px rgba(0,0,0,.2)}
+
+/* Pro Animation Mode */
+:root[data-anim="pro"] .card{animation:cardRise .42s var(--ios-ease) both}
+.ripple-dot{
+ position:fixed;width:16px;height:16px;border-radius:50%;
+ background:radial-gradient(circle,rgba(255,255,255,.85),var(--ac2));
+ pointer-events:none;z-index:99;transform:translate(-50%,-50%) scale(0);
+ animation:waterRipple .6s cubic-bezier(.2,.8,.3,1) forwards
+}
+@keyframes cardRise{from{opacity:0;transform:translate3d(0,14px,0) scale(.98)}to{opacity:1;transform:none}}
+@keyframes waterRipple{to{transform:translate(-50%,-50%) scale(5.5);opacity:0}}
+</style></head><body>
+<header>
+ <a class="logo" href="index.html" id="lgo"></a>
+ <span class="sp"></span>
+ <button class="ib" id="animb" onclick="toggleAnim()" title="Switch Lite / Pro Animation" aria-label="animation mode">🍃</button>
+ <button class="ib" id="palb" onclick="togglePalette()" title="Switch Sky Blue / Pink Theme" aria-label="color theme">🩵</button>
+ <button class="btn o" id="lb" onclick="toggleLang()"></button>
+ <button class="ib" id="thb" onclick="theme()">🌓</button>
+ <a class="btn o" href="index.html" id="bkLink">← Back</a>
+</header>
+<main id="m"><div class="card">Loading...</div></main>
+<div class="modal" id="mo"><div class="box" id="bx"></div></div>
+<div class="toast" id="ts"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, getDoc, addDoc, updateDoc, collection, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+ apiKey: "AIzaSyDzUyXVDr7YZzNeJFVEryPDmFXfByFgzOo",
+ authDomain: "beauty-f569e.firebaseapp.com",
+ projectId: "beauty-f569e",
+ storageBucket: "beauty-f569e.firebasestorage.app",
+ messagingSenderId: "982454625530",
+ appId: "1:982454625530:web:b4c5d5d0af67152e8b9543",
+ measurementId: "G-FVP7K5W3HN"
+};
+const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbycH0tPinC4ESHhoCMJK3xlRzmaCAm5Eg3qdTzwb72p56PgaYIGZHhmvu6TbA6Uc0Rx/exec";
+const NTFY_TOPIC = "blossom_beauty_alert_123";
+const OWNER_EMAIL = "kyawminhtetoios@gmail.com";
+const LK = "blossom_lang_v1";
+const PK = "blossom_palette_v1";
+const AK = "blossom_anim_v1";
+
+const FONT_PRESETS = {
+ playfair: { name: '"Playfair Display", Georgia, serif', url: "https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&display=swap" },
+ pacifico: { name: '"Pacifico", cursive', url: "https://fonts.googleapis.com/css2?family=Pacifico&display=swap" },
+ dancing: { name: '"Dancing Script", cursive', url: "https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&display=swap" },
+ cinzel: { name: '"Cinzel", Georgia, serif', url: "https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&display=swap" },
+ padauk: { name: '"Padauk", "Noto Sans Myanmar", sans-serif', url: "https://fonts.googleapis.com/css2?family=Padauk:wght@400;700&display=swap" },
+ system: { name: 'system-ui, -apple-system, "Noto Sans Myanmar", sans-serif', url: "" }
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const $ = (i) => document.getElementById(i);
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+const SAFE=/^(https:\/\/|data:image\/)/;
+function safeImg(x){return SAFE.test(x||"")?x:""}
+function safeUrl(x){return /^https?:\/\/[^\s"'<>]+$/i.test(x||"")?x:""}
+const EM={products:"💄",nails:"💅",spa:"🧖‍♀️",massage:"💆‍♀️"};
+
+let lang="en";
+let palette="sky";
+let animMode="lite";
+try{
+ lang=localStorage.getItem(LK)||"en";
+ var sp=localStorage.getItem(PK);
+ if(sp==="sky"||sp==="pink")palette=sp;
+ var sa=localStorage.getItem(AK);
+ if(sa==="lite"||sa==="pro")animMode=sa;
+}catch(e){}
+if(lang!=="en"&&lang!=="my")lang="en";
+
+function applyPaletteAttr(){
+ var r=document.documentElement;
+ if(palette==="pink")r.setAttribute("data-palette","pink");
+ else r.removeAttribute("data-palette");
+ if($("palb"))$("palb").textContent=palette==="pink"?"🩵":"🌸";
+}
+applyPaletteAttr();
+
+function applyAnimAttr(){
+ var r=document.documentElement;
+ if(animMode==="pro")r.setAttribute("data-anim","pro");
+ else r.removeAttribute("data-anim");
+ if($("animb"))$("animb").textContent=animMode==="pro"?"✨":"🍃";
+}
+applyAnimAttr();
+
+window.toggleAnim=function(){
+ animMode=animMode==="lite"?"pro":"lite";
+ try{localStorage.setItem(AK,animMode)}catch(e){}
+ applyAnimAttr();
+ toast(animMode==="pro"?(lang==="my"?"✨ Pro Animation Mode ပြောင်းပြီးပါပြီ":"✨ Switched to Pro Animation Mode"):(lang==="my"?"🍃 Lite Mode ပြောင်းပြီးပါပြီ":"🍃 Switched to Lite Mode"));
+};
+
+document.addEventListener("pointerdown",function(e){
+ if(animMode!=="pro")return;
+ var btn=e.target.closest&&e.target.closest(".btn, .ib");
+ if(!btn)return;
+ var d=document.createElement("span");
+ d.className="ripple-dot";
+ d.style.left=e.clientX+"px";
+ d.style.top=e.clientY+"px";
+ document.body.appendChild(d);
+ setTimeout(function(){d.remove()},620);
+});
+
+window.togglePalette=function(){
+ palette=palette==="sky"?"pink":"sky";
+ try{localStorage.setItem(PK,palette)}catch(e){}
+ applyPaletteAttr();
+ toast(palette==="pink"?(lang==="my"?"🌸 Pink Theme ပြောင်းပြီးပါပြီ":"🌸 Switched to Pink theme"):(lang==="my"?"🩵 Sky Blue Theme ပြောင်းပြီးပါပြီ":"🩵 Switched to Sky Blue theme"));
+};
+
+try{var st=localStorage.getItem("blossom_theme");if(st==="dark"||st==="light")document.documentElement.setAttribute("data-theme",st)}catch(e){}
+window.theme=function(){
+ var r=document.documentElement;
+ var d=r.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");
+ var next=d==="dark"?"light":"dark";
+ r.setAttribute("data-theme",next);
+ try{localStorage.setItem("blossom_theme",next)}catch(e){}
+ $("thb").textContent=next==="dark"?"☀️":"🌙";
+};
+$("thb").textContent=(document.documentElement.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"))==="dark"?"☀️":"🌙";
+
+function toast(t){var e=$("ts");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(function(){e.style.display="none"},2400)}
+function tr(o,k){if(!o)return"";var a=o[k],b=o[k+"_en"];return lang==="en"?(b||a||""):(a||b||"")}
+function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+
+function applyFont(s){
+ var r=document.documentElement;
+ var presetKey=s.fontPreset||"playfair";
+ var preset=FONT_PRESETS[presetKey]||FONT_PRESETS.playfair;
+ var custom=(s.fontCustom||"").trim();
+ var linkEl=$("customFontLink");
+ var resolvedFont=preset.name;
+ if(custom && /^https?:\/\//i.test(custom)){
+ if(linkEl)linkEl.href=custom;
+ resolvedFont=preset.name+', "Noto Sans Myanmar", sans-serif';
+ }else if(custom){
+ var slug=custom.replace(/[^a-zA-Z0-9 +:-]/g,"");
+ if(linkEl && slug){
+ linkEl.href="https://fonts.googleapis.com/css2?family="+encodeURIComponent(slug.split(",")[0].replace(/['"]/g,"").trim())+":wght@400;600;700&display=swap";
+ }
+ var qName=slug.indexOf(" ")>-1 && !/^['"]/.test(slug) ? '"'+slug+'"' : slug;
+ resolvedFont=qName+", "+preset.name+', "Noto Sans Myanmar", sans-serif';
+ }else{
+ if(linkEl)linkEl.href=preset.url||"";
+ resolvedFont=preset.name+', "Noto Sans Myanmar", sans-serif';
+ }
+ r.style.setProperty("--font-deco", resolvedFont);
+ r.style.setProperty("--font-active", presetKey==="system" && !custom ? 'var(--font-body)' : resolvedFont);
+}
+
+const id = new URLSearchParams(location.search).get("id") || "";
+let item = null, currentUser = null, isOwner = false, shopName = "";
+
+function topLabels(){
+ var backHref = (item && item.cat) ? ("index.html#" + encodeURIComponent(item.cat)) : "index.html";
+ $("lb").textContent = lang==="my"?"EN":"မြန်မာ";
+ $("bkLink").href = backHref;
+ $("bkLink").textContent = lang==="my"?"← နောက်သို့":"← Back";
+}
+window.toggleLang=function(){lang=lang==="en"?"my":"en";try{localStorage.setItem(LK,lang)}catch(e){}topLabels();render()};
+
+function shrink(f,max,q){
+ return new Promise(function(res,rej){
+ var r=new FileReader();r.onerror=rej;
+ r.onload=function(){
+ var i=new Image();i.onerror=rej;
+ i.onload=function(){
+ var s=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement("canvas");
+ c.width=Math.round(i.width*s);c.height=Math.round(i.height*s);
+ c.getContext("2d").drawImage(i,0,0,c.width,c.height);
+ res(c.toDataURL("image/jpeg",q));
+ };
+ i.src=r.result;
+ };
+ r.readAsDataURL(f);
+ });
+}
+async function upImg(f){
+ if(!f)return"";
+ if(GAS_WEBAPP_URL&&currentUser){
+ try{
+ var big=await shrink(f,1000,.82),tk=await currentUser.getIdToken();
+ var r=await fetch(GAS_WEBAPP_URL,{method:"POST",body:JSON.stringify({action:"upload",idToken:tk,image:big.split(",")[1]})});
+ var j=await r.json();
+ if(j&&j.ok&&j.url)return j.url;
+ }catch(e){}
+ }
+ return await shrink(f,640,.68);
+}
+
+let drag=null;
+function mv(e){if(!drag)return;var r=drag.getBoundingClientRect(),p=Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100));drag.querySelector(".b").style.clipPath="inset(0 "+(100-p)+"% 0 0)";drag.querySelector(".hd").style.left=p+"%"}
+document.addEventListener("pointerdown",function(e){var c=e.target.closest&&e.target.closest(".cmp");if(c){drag=c;mv(e)}});
+addEventListener("pointermove",mv);addEventListener("pointerup",function(){drag=null});addEventListener("pointercancel",function(){drag=null});
+
+window.setGalImg=function(src,el){
+ var img=$("mainGalImg");
+ if(img){
+ img.src=src;
+ }else{
+ openPhotoModal(src);
+ }
+ document.querySelectorAll(".thumbs img").forEach(function(x){x.classList.remove("on")});
+ if(el)el.classList.add("on");
+};
+
+window.openPhotoModal=function(src){
+ $("bx").innerHTML='<img src="'+esc(src)+'" style="width:100%;max-height:70vh;object-fit:contain;border-radius:14px"><button class="btn o" onclick="$(\'mo\').classList.remove(\'show\')">'+(lang==="my"?"ပိတ်မည်":"Close")+'</button>';
+ $("mo").classList.add("show");
+};
+
+window.removeGalPhoto=async function(url){
+ if(!isOwner||!item)return;
+ var gal=Array.isArray(item.gallery)?item.gallery.filter(function(g){return g!==url}):[];
+ var upd={gallery:gal};
+ if(item.a===url)upd.a="";
+ if(item.b===url)upd.b="";
+ try{
+ await updateDoc(doc(db,"items",item.id),upd);
+ item=Object.assign({},item,upd);
+ render();
+ toast(lang==="my"?"ပုံဖျက်ပြီးပါပြီ":"Photo removed");
+ }catch(e){toast("Error")}
+};
+
+window.openBook=function(){
+ if(!currentUser)return toast(lang==="my"?"Booking လုပ်ရန် index.html မှ Login ဝင်ပါ":"Please login on index.html to book");
+ $("bx").innerHTML="<h2>Booking</h2><div class='mu'>"+esc(tr(item,"t"))+'</div><input id="bn" placeholder="'+(lang==="my"?"နာမည်":"Name")+'" value="'+esc(currentUser.displayName||"")+'"><input id="bd" type="date" min="'+today()+'"><input id="bt" type="time"><button class="btn" id="bk" onclick="doBook()">Book now</button>';
+ $("mo").classList.add("show");
+};
+$("mo").onclick=function(e){if(e.target===$("mo"))$("mo").classList.remove("show")};
+
+window.doBook=async function(){
+ if(!currentUser||!item)return;
+ var n=$("bn").value.trim(),d=$("bd").value,tm=$("bt").value;
+ if(!n||!d||!tm)return toast(lang==="my"?"နာမည်၊ ရက်စွဲ၊ အချိန် ဖြည့်ပါ":"Please fill in name, date and time");
+ var b=$("bk");if(b)b.disabled=true;
+ var msg="Booking\nService: "+(item.t_en||item.t)+"\nName: "+n+"\nDate: "+d+"\nTime: "+tm+"\nBy: "+(currentUser.email||currentUser.uid);
+ await addDoc(collection(db,"bookings"),{svc:item.t||"",svc_en:item.t_en||"",n:n,d:d,t:tm,by:currentUser.email||currentUser.uid,uid:currentUser.uid,seen:false,status:"pending",createdAt:serverTimestamp()});
+ if(NTFY_TOPIC)fetch("https://ntfy.sh/"+encodeURIComponent(NTFY_TOPIC),{method:"POST",body:msg}).catch(function(){});
+ if(GAS_WEBAPP_URL&&currentUser){
+ try{
+ var tk=await currentUser.getIdToken();
+ fetch(GAS_WEBAPP_URL,{method:"POST",body:JSON.stringify({action:"notify",type:"booking",message:msg,idToken:tk})}).catch(function(){});
+ }catch(e){}
+ }
+ $("mo").classList.remove("show");
+ toast(lang==="my"?"Booking ပို့ပြီးပါပြီ ✅":"Booking sent ✅");
+};
+
+window.addCustomBtn=async function(){
+ if(!isOwner||!item)return;
+ var lbl=($("btn_lbl")&&$("btn_lbl").value||"").trim();
+ var url=safeUrl(($("btn_url")&&$("btn_url").value||"").trim());
+ var styleVal=($("btn_style")&&$("btn_style").value)||"primary";
+ if(!lbl||!url)return toast(lang==="my"?"Button စာသားနှင့် မှန်ကန်သော Link ထည့်ပါ":"Enter button label and valid URL");
+ var list=Array.isArray(item.customButtons)?item.customButtons.slice():[];
+ list.push({label:lbl,url:url,style:styleVal});
+ await updateDoc(doc(db,"items",item.id),{customButtons:list});
+ item.customButtons=list;
+ render();
+ toast(lang==="my"?"Button ထည့်ပြီးပါပြီ":"Button added");
+};
+
+window.removeCustomBtn=async function(idx){
+ if(!isOwner||!item)return;
+ var list=Array.isArray(item.customButtons)?item.customButtons.slice():[];
+ list.splice(idx,1);
+ await updateDoc(doc(db,"items",item.id),{customButtons:list});
+ item.customButtons=list;
+ render();
+ toast(lang==="my"?"ဖျက်ပြီးပါပြီ":"Removed");
+};
+
+let savingDetail=false;
+window.saveDetail=async function(){
+ if(!isOwner||!item||savingDetail)return;
+ savingDetail=true;
+ var btn=$("saveDetBtn");if(btn)btn.disabled=true;
+ toast(lang==="my"?"သိမ်းနေသည်...":"Saving...");
+ try{
+ var file=$("d_img")&&$("d_img").files[0];
+ var extraImg=file?await upImg(file):"";
+ var gallery=Array.isArray(item.gallery)?item.gallery.slice():[];
+ if(extraImg)gallery.push(extraImg);
+ var newTitleMy=($("t_my")&&$("t_my").value||"").trim();
+ var newTitleEn=($("t_en")&&$("t_en").value||"").trim();
+ var newDetMy=($("d_my")&&$("d_my").value||"").trim();
+ var newDetEn=($("d_en")&&$("d_en").value||"").trim();
+ var upd={
+ t: newTitleMy || item.t || "",
+ t_en: newTitleEn || item.t_en || "",
+ detail: newDetMy,
+ detail_en: newDetEn,
+ d: newDetMy || item.d || "",
+ d_en: newDetEn || item.d_en || "",
+ gallery: gallery
+ };
+ if(!item.a && extraImg)upd.a = extraImg;
+ await updateDoc(doc(db,"items",item.id),upd);
+ item=Object.assign({},item,upd);
+ render();
+ toast(lang==="my"?"သိမ်းပြီးပါပြီ ✅":"Saved ✅");
+ }catch(e){
+ toast(lang==="my"?"အမှားဖြစ်သည် - Firestore rules စစ်ပါ":"Error saving details");
+ }
+ savingDetail=false;
+ if(btn)btn.disabled=false;
+};
+
+function render(){
+ topLabels();
+ if(!item){
+ $("m").innerHTML='<div class="card">'+(lang==="my"?"ပစ္စည်း မတွေ့ပါ":"Item not found")+' <a class="btn o" href="index.html">Home</a></div>';
+ return;
+ }
+ document.title=(tr(item,"t")||"Detail")+(shopName?" - "+shopName:"");
+ var ba=(item.style==="ba")||(item.style!=="single"&&(item.cat==="products"||item.cat==="nails"));
+ var a=safeImg(item.a),b=safeImg(item.b),em=EM[item.cat]||"✨";
+ var extraGal=(Array.isArray(item.gallery)?item.gallery.map(safeImg):[]).filter(Boolean);
+ var gal=[a,b].concat(extraGal).filter(Boolean);
+ gal=[...new Set(gal)];
+
+ var mediaHtml="";
+ if(ba&&(a||b)){
+ var ref=a||b;
+ var sp=ref?'<img class="cmp-spacer" src="'+esc(ref)+'" alt="">':"";
+ mediaHtml='<div class="cmp'+(ref?' has-img':'')+'">'+sp+'<div class="ly a">'+(a?'<img src="'+esc(a)+'" alt="">':em)+'</div><div class="ly b" style="clip-path:inset(0 50% 0 0)">'+(b?'<img src="'+esc(b)+'" alt="">':em)+'</div><span class="tg l">Before</span><span class="tg r">After</span><div class="hd" style="left:50%"><i>↔</i></div></div>';
+ if(extraGal.length>0){
+ mediaHtml+='<div class="thumbs">'+extraGal.map(function(g){
+ return'<div class="thumb-item"><img src="'+esc(g)+'" onclick="openPhotoModal(\''+esc(g)+'\')">'+(isOwner?'<button type="button" class="thumb-del" onclick="removeGalPhoto(\''+esc(g)+'\')">✕</button>':'')+'</div>';
+ }).join("")+'</div>';
+ }
+ }else{
+ var first=gal[0]||"";
+ mediaHtml='<div class="ph'+(first?' has-img':'')+'">'+(first?'<img id="mainGalImg" src="'+esc(first)+'" alt="">':em)+'</div>';
+ if(gal.length>0){
+ mediaHtml+='<div class="thumbs">'+gal.map(function(g,idx){
+ return'<div class="thumb-item"><img src="'+esc(g)+'" class="'+(idx===0?"on":"")+'" onclick="setGalImg(\''+esc(g)+'\',this)">'+(isOwner?'<button type="button" class="thumb-del" onclick="removeGalPhoto(\''+esc(g)+'\')">✕</button>':'')+'</div>';
+ }).join("")+'</div>';
+ }
+ }
+
+ var cBtns=Array.isArray(item.customButtons)?item.customButtons:[];
+ var cHtml=cBtns.length
+ ? '<div class="custom-links">'+cBtns.map(function(cb){
+ var uUrl=safeUrl(cb.url);
+ if(!uUrl)return"";
+ var cls=cb.style==="outline"?"btn o":(cb.style==="soft"?"btn s":"btn");
+ return'<a class="'+cls+'" href="'+esc(uUrl)+'" target="_blank" rel="noopener noreferrer">'+esc(cb.label||"Link")+'</a>';
+ }).join("")+'</div>'
+ : "";
+
+ var fullDesc=tr(item,"detail")||tr(item,"d");
+ var backHref = (item && item.cat) ? ("index.html#" + encodeURIComponent(item.cat)) : "index.html";
+ var h='<div class="card">'
+ +mediaHtml
+ +'<div class="mu">'+esc((item.cat||"").toUpperCase())+'</div>'
+ +'<h2 style="margin:.2em 0">'+esc(tr(item,"t"))+'</h2>'
+ +'<p style="white-space:pre-wrap;margin:0">'+esc(fullDesc)+'</p>'
+ +cHtml
+ +'<div class="row">'
+ +'<a class="btn o" href="'+backHref+'">'+(lang==="my"?"← နောက်သို့":"← Back")+'</a>'
+ +(item.cat==="products"?"":'<button class="btn" onclick="openBook()">📅 Book now</button>')
+ +'</div></div>';
+
+ if(isOwner){
+ h+='<div class="card stack"><b>'+(lang==="my"?"✏️ အသေးစိတ် စာ/ပုံ ပြင်ရန် (Owner)":"✏️ Edit Full Details / Add Photo (Owner)")+'</b>'
+ +'<div class="mu">'+(lang==="my"?"ခေါင်းစဉ် (မြန်မာ / English)":"Title (Myanmar / English)")+'</div>'
+ +'<input id="t_my" value="'+esc(item.t||"")+'" placeholder="မြန်မာ ခေါင်းစဉ်">'
+ +'<input id="t_en" value="'+esc(item.t_en||"")+'" placeholder="English title">'
+ +'<div class="mu">'+(lang==="my"?"အသေးစိတ် ဖော်ပြချက် (မြန်မာ / English)":"Full Description (Myanmar / English)")+'</div>'
+ +'<textarea id="d_my" rows="3" placeholder="မြန်မာ အသေးစိတ် ဖော်ပြချက်">'+esc(item.detail||item.d||"")+'</textarea>'
+ +'<textarea id="d_en" rows="3" placeholder="English full description">'+esc(item.detail_en||item.d_en||"")+'</textarea>'
+ +'<div class="mu">'+(lang==="my"?"ပုံအသစ် ထပ်ထည့်ရန်":"Add extra photo")+'</div>'
+ +'<input type="file" id="d_img" accept="image/*">'
+ +'<button class="btn" id="saveDetBtn" onclick="saveDetail()">'+(lang==="my"?"သိမ်းမည်":"Save")+'</button></div>';
+
+ h+='<div class="card stack"><b>'+(lang==="my"?"🔗 Custom Link / Button ထည့်ရန် (Owner)":"🔗 Add Custom Link / Button (Owner)")+'</b>'
+ +'<input id="btn_lbl" placeholder="'+(lang==="my"?"Button စာသား (ဥပမာ - Buy Now / Messenger)":"Button label")+'">'
+ +'<input id="btn_url" placeholder="https://...">'
+ +'<select id="btn_style"><option value="primary">Gradient Button</option><option value="outline">Outline Button</option><option value="soft">Soft Pill</option></select>'
+ +'<button class="btn" onclick="addCustomBtn()">'+(lang==="my"?"➕ Button ထည့်မည်":"➕ Add Button")+'</button>'
+ +(cBtns.length ? cBtns.map(function(cb,idx){
+ return'<div class="link-row"><span><b>'+esc(cb.label)+'</b> · <span class="mu">'+esc(cb.url)+'</span></span><button type="button" class="btn o" onclick="removeCustomBtn('+idx+')">✕</button></div>';
+ }).join("") : "")
+ +'</div>';
+ }
+ $("m").innerHTML=h;
+}
+
+getDoc(doc(db,"settings","main")).then(function(s){
+ if(s.exists()){
+ var d=s.data();
+ if(!localStorage.getItem(PK) && (d.defPalette==="sky"||d.defPalette==="pink")){palette=d.defPalette;applyPaletteAttr();}
+ if(!localStorage.getItem(AK) && (d.defAnim==="lite"||d.defAnim==="pro")){animMode=d.defAnim;applyAnimAttr();}
+ if(d.name){shopName=d.name;$("lgo").textContent=(d.logo?d.logo+" ":"")+shopName;}
+ if(d.color)document.documentElement.style.setProperty("--ac",d.color);
+ applyFont(d);
+ }
+}).catch(function(){});
+
+onAuthStateChanged(auth,async function(u){
+ currentUser=u;isOwner=false;
+ if(u&&(u.email||"").toLowerCase()===OWNER_EMAIL.toLowerCase()){
+ try{var snap=await getDoc(doc(db,"users",u.uid));if(snap.exists()&&snap.data().role==="owner")isOwner=true}catch(e){}
+ }
+ if(item)render();
+});
+
+if(id){
+ getDoc(doc(db,"items",id)).then(function(snap){
+ if(snap.exists())item=Object.assign({id:snap.id},snap.data());
+ render();
+ }).catch(function(){render()});
+}else{render()}
+</script></body></html>
